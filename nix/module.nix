@@ -4,65 +4,37 @@ self: {
   config,
   ...
 }: let
-  inherit (lib) types mkIf mkOption mkEnableOption;
-
   cfg = config.programs.aard;
-
-  package =
-    if pkgs ? aard
-    then pkgs.aard
-    else self.packages.${pkgs.stdenv.system}.default;
 in {
   options.programs.aard = {
-    enable = mkEnableOption "aard, astal shell";
-    wallpaper = mkOption {
-      type = types.path;
-      default = "";
-      description = "path to wallpaper";
+    enable = lib.mkEnableOption "aard quickshell";
+    source = lib.mkOption {
+      type = lib.types.nullOr lib.types.str;
+      default = null;
+      example = "/home/me/Projects/aard";
+      description = "Link a local checkout instead of the flake source, so edits hot-reload without a rebuild.";
     };
-    transparency = mkOption {
-      type = types.bool;
-      default = false;
-      description = "enable transparency for the bar";
-    };
-    hyprsplit = mkOption {
-      type = types.bool;
-      default = false;
-      description = "support for hyprsplit";
-    };
-    systemd.enable = mkEnableOption "enable systemd integration";
   };
 
-  config = mkIf cfg.enable {
-    home.packages = [package];
+  config = lib.mkIf cfg.enable {
+    home.packages = [pkgs.quickshell];
 
-    # Create config directory if needed
-    xdg.configFile = mkIf (cfg.wallpaper != "" || cfg.transparency || cfg.hyprsplit) {
-      "aard/config.json" = {
-        text = builtins.toJSON {
-          wallpaper = cfg.wallpaper;
-          transparency = cfg.transparency;
-          hyprsplit = cfg.hyprsplit;
-        };
-      };
-    };
+    xdg.configFile."quickshell/aard".source =
+      if cfg.source != null
+      then config.lib.file.mkOutOfStoreSymlink cfg.source
+      else self.outPath;
 
-    systemd.user.services = mkIf cfg.systemd.enable {
-      aard = {
-        Unit = {
-          Description = "aard, astal shell";
-          PartOf = ["graphical-session.target"];
-          After = ["graphical-session-pre.target"];
-        };
-        Install = {
-          WantedBy = ["graphical-session.target"];
-        };
-        Service = {
-          ExecStart = "${package}/bin/aard";
-          Restart = "always";
-          RestartSec = "5s";
-        };
+    systemd.user.services.aard = {
+      Unit = {
+        Description = "aard quickshell";
+        PartOf = ["graphical-session.target"];
+        After = ["graphical-session.target"];
       };
+      Service = {
+        ExecStart = "${pkgs.quickshell}/bin/qs -c aard";
+        Restart = "on-failure";
+      };
+      Install.WantedBy = ["graphical-session.target"];
     };
   };
 }

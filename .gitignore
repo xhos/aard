@@ -1,5 +1,1 @@
-node_modules/
-@girs/
-result/
-combiner.sh
-combined.txt
+result
