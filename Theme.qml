@@ -19,6 +19,7 @@ Singleton {
   readonly property color dotOff: Qt.rgba(1, 1, 1, 0.28)
 
   readonly property string mono: "MonoSpec"
+  readonly property string ui: "Inter Variable"
   readonly property string dot: "Ndot 57"
   readonly property string dotCaps: "Ndot55Caps"
   readonly property string icons: "Hack Nerd Font Mono"

@@ -16,12 +16,9 @@ PanelWindow {
   WlrLayershell.namespace: "aard-bar"
   WlrLayershell.layer: WlrLayer.Top
 
-  Column {
+  Workspaces {
     anchors.top: parent.top
-    anchors.topMargin: 10
-    spacing: 12
-    Logo {}
-    Workspaces {}
+    anchors.topMargin: 12
   }
 
   Indicators {
@@ -30,10 +27,11 @@ PanelWindow {
 
   Column {
     anchors.bottom: parent.bottom
-    anchors.bottomMargin: 10
-    spacing: 10
+    anchors.bottomMargin: 12
+    spacing: 0
     Tray {}
     Controls {}
+    Item { width: 1; height: 8 }
     Clock {}
   }
 }

@@ -19,7 +19,7 @@ Column {
       required property int index
       readonly property bool newGroup: index > 0 && root.list[index - 1].monitor !== modelData.monitor
       readonly property bool occupied: modelData.toplevels.values.length > 0
-      readonly property bool focusedMonitor: modelData.monitor?.focused ?? false
+      readonly property bool focusedMonitor: modelData.monitor === Hyprland.focusedMonitor
 
       width: Theme.barWidth
       height: dot.height + 7 + (newGroup ? 12 : 0)
@@ -32,7 +32,7 @@ Column {
         height: ws.modelData.active ? 22 : 6
         radius: 3
         color: ws.modelData.urgent ? Theme.urgent
-          : ws.modelData.active ? (ws.focusedMonitor ? Theme.fg : Qt.alpha(Theme.fg, 0.6))
+          : ws.modelData.active ? (ws.focusedMonitor ? Theme.fg : Qt.alpha(Theme.fg, 0.4))
           : mouse.containsMouse ? Theme.fg
           : ws.occupied ? Qt.alpha(Theme.fg, 0.55)
           : Qt.alpha(Theme.fg, 0.25)

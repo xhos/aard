@@ -12,7 +12,6 @@ Column {
   readonly property var adapter: Bluetooth.defaultAdapter
   readonly property var btConnected: adapter ? adapter.devices.values.filter(d => d.connected) : []
 
-  spacing: 2
   width: Theme.barWidth
 
   function nudge(node, delta) {
@@ -26,40 +25,37 @@ Column {
   }
 
   BarItem {
+    visible: Lang.short !== "" && Lang.short !== "en"
     text: Lang.short
-    dim: true
-    font.pixelSize: 10
+    font.family: Theme.ui
+    font.pixelSize: 11
     tip: Lang.layout
   }
 
   BarIcon {
-    glyph: Sys.iface === "" ? 0xF0202 : Sys.wireless ? 0xF05A9 : 0xF0200
-    dim: Sys.iface === ""
-    tip: Sys.iface === "" ? "disconnected" : `${Sys.ip}\n${Sys.iface}`
+    visible: Sys.iface === ""
+    glyph: 0xF0202
+    tint: Theme.urgent
+    tip: "disconnected"
     onClicked: Config.popup("impala")
   }
 
   BarIcon {
-    glyph: !root.adapter?.enabled ? 0xF00B2 : root.btConnected.length > 0 ? 0xF00B1 : 0xF00AF
-    dim: !root.adapter?.enabled || root.btConnected.length === 0
-    tip: !root.adapter ? "no adapter"
-      : root.btConnected.length > 0
-        ? root.btConnected.map(d => d.batteryAvailable ? `${d.name} ${Math.round(d.battery * 100)}%` : d.name).join("\n")
-        : `${root.adapter.name}\n${root.adapter.enabled ? "on" : "off"}`
+    visible: root.btConnected.length > 0
+    glyph: 0xF00B1
+    tip: root.btConnected.map(d => d.batteryAvailable ? `${d.name} ${Math.round(d.battery * 100)}%` : d.name).join("\n")
     onClicked: m => m.button === Qt.RightButton
-      ? (root.adapter && (root.adapter.enabled = !root.adapter.enabled))
+      ? (root.adapter.enabled = false)
       : Config.popup("bluetui")
   }
 
   BarIcon {
-    id: mic
     readonly property var audio: root.source?.audio
-    glyph: !audio || audio.muted ? 0xF036D : 0xF036C
-    dim: !audio || audio.muted
-    tip: audio ? `mic ${Math.round(audio.volume * 100)}%\n${root.source.description}` : ""
-    onClicked: m => m.button === Qt.RightButton ? Config.popup("wiremix")
-      : audio && (audio.muted = !audio.muted)
-    onScrolled: d => root.nudge(root.source, d)
+    visible: audio?.muted ?? false
+    glyph: 0xF036D
+    tint: Theme.urgent
+    tip: "mic muted"
+    onClicked: m => m.button === Qt.RightButton ? Config.popup("wiremix") : (audio.muted = false)
   }
 
   BarIcon {
@@ -67,14 +63,30 @@ Column {
     readonly property var audio: root.sink?.audio
     glyph: !audio || audio.muted ? 0xF075F : 0xF057E
     dim: !audio || audio.muted
-    tip: audio ? `vol ${Math.round(audio.volume * 100)}%\n${root.sink.description}` : ""
+    tip: audio ? `${Math.round(audio.volume * 100)}%  ${root.sink.description}` : ""
     onClicked: m => m.button === Qt.RightButton ? Config.popup("wiremix")
       : audio && (audio.muted = !audio.muted)
-    onScrolled: d => root.nudge(root.sink, d)
+    onScrolled: d => {
+      root.nudge(root.sink, d);
+      levelTimer.restart();
+    }
+
+    Timer {
+      id: levelTimer
+      interval: 1200
+    }
   }
 
-  VDots {
-    value: vol.audio && !vol.audio.muted ? vol.audio.volume : 0
-    color: vol.hovered ? Theme.fg : Theme.text
+  Item {
+    width: Theme.barWidth
+    height: levelTimer.running ? level.implicitHeight + 6 : 0
+    clip: true
+    Behavior on height { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
+
+    VDots {
+      id: level
+      anchors.top: parent.top
+      value: vol.audio && !vol.audio.muted ? vol.audio.volume : 0
+    }
   }
 }

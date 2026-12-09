@@ -38,18 +38,18 @@ PopupWindow {
     id: bg
     implicitWidth: label.implicitWidth + 16
     implicitHeight: label.implicitHeight + 12
-    radius: 6
-    color: Qt.rgba(0.13, 0.13, 0.13, 0.96)
+    radius: 8
+    color: Qt.rgba(0.04, 0.04, 0.04, 0.94)
     border.width: 1
-    border.color: Qt.rgba(0.93, 1, 1, 0.18)
+    border.color: "#1c1c1c"
 
     Text {
       id: label
       anchors.centerIn: parent
       text: tip.text
       color: Theme.text
-      font.family: Theme.mono
-      font.pixelSize: 11
+      font.family: Theme.ui
+      font.pixelSize: 12
     }
   }
 }

@@ -11,9 +11,9 @@ Text {
   signal scrolled(int delta)
 
   width: Theme.barWidth
-  topPadding: 4
-  bottomPadding: 4
+  height: 26
   horizontalAlignment: Text.AlignHCenter
+  verticalAlignment: Text.AlignVCenter
   font.family: Theme.mono
   font.pixelSize: 11
   color: hovered ? Theme.fg : dim ? Theme.muted : tint
