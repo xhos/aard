@@ -3,6 +3,8 @@ import QtQuick
 import Quickshell
 import qs.bar
 import qs.desktop
+import qs.drawers
+import qs.frame
 
 ShellRoot {
   id: root
@@ -14,7 +16,9 @@ ShellRoot {
   }
 
   Bar { screen: root.main }
+  Edges { screen: root.main }
   Corners { screen: root.main }
+  Clipboard { screen: root.main }
 
   Widgets {
     screen: root.main

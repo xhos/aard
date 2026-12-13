@@ -25,6 +25,8 @@ Singleton {
   readonly property string icons: "Hack Nerd Font Mono"
 
   readonly property int barWidth: 30
+  readonly property int edge: 8
+  readonly property int fillet: 14
   readonly property color frame: "#0a0a0a"
   readonly property int gap: 10
   readonly property int radius: 22
