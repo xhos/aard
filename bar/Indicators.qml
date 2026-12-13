@@ -19,4 +19,12 @@ Column {
     tip: Status.whisper === "transcribing" ? "transcribing…" : "dictating…"
     onClicked: Config.run("whspr")
   }
+
+  BarIcon {
+    visible: Notifs.unread > 0 || Notifs.dnd
+    glyph: Notifs.dnd ? 0xF009B : 0xF009A
+    dim: Notifs.dnd
+    tip: Notifs.dnd ? "do not disturb" : `${Notifs.unread} new`
+    onClicked: Drawers.toggle("notifications")
+  }
 }

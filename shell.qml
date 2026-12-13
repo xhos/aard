@@ -19,6 +19,9 @@ ShellRoot {
   Edges { screen: root.main }
   Corners { screen: root.main }
   Clipboard { screen: root.main }
+  Notifications { screen: root.main }
+  HotCorner { screen: root.main }
+  OsdView { screen: root.main }
 
   Widgets {
     screen: root.main

@@ -23,10 +23,10 @@ Drawer {
   }
 
   name: "clipboard"
-  bodyWidth: 620
-  bodyHeight: header + Math.min(list.contentHeight, maxList) + pad
-  maxHeight: header + maxList + pad
-  Behavior on bodyHeight { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
+  length: 620
+  depth: header + Math.min(list.contentHeight, maxList) + pad
+  maxDepth: header + maxList + pad
+  Behavior on depth { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
 
   onOpenChanged: {
     if (!open) return;
