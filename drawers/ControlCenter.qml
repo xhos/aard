@@ -18,13 +18,15 @@ Drawer {
   // what's on screen; held while sliding out so the body doesn't collapse as it leaves
   property bool showingHistory: false
   property var model: []
-  readonly property int header: showingHistory ? 44 : 0
+  // a page of the controls takes the whole drawer
+  readonly property bool paged: showingHistory && controls.page !== ""
+  readonly property int header: showingHistory && !paged ? 44 : 0
   readonly property int above: showingHistory ? controls.height + header : 0
 
   function sync(): void {
     showingHistory = history;
     model = history ? Notifs.history : Notifs.popups;
-    if (!history) controls.expanded = "";
+    if (!history) controls.page = "";
   }
 
   function ago(n): string {
@@ -37,7 +39,7 @@ Drawer {
   open: history || Notifs.popups.length > 0
   grab: history && !Drawers.hover
   depth: 380
-  length: above + list.height + 2 * pad
+  length: above + (paged ? 0 : list.height) + 2 * pad
   maxLength: Math.round((screen?.height ?? 1080) * 0.85)
   Behavior on length { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
 
@@ -60,7 +62,10 @@ Drawer {
 
   Item {
     id: keys
-    Keys.onEscapePressed: Drawers.close()
+    Keys.onEscapePressed: {
+      if (controls.page !== "") controls.page = "";
+      else Drawers.close();
+    }
   }
 
   HoverHandler { id: inside }
@@ -80,7 +85,7 @@ Drawer {
   }
 
   Item {
-    visible: drawer.showingHistory
+    visible: drawer.showingHistory && !drawer.paged
     y: drawer.pad + controls.height
     width: parent.width
     height: drawer.header
@@ -128,8 +133,9 @@ Drawer {
     id: list
     x: drawer.pad
     y: drawer.above + drawer.pad
+    visible: !drawer.paged
     width: parent.width - 2 * drawer.pad
-    height: Math.min(contentHeight, drawer.maxLength - drawer.above - 2 * drawer.pad)
+    height: Math.max(0, Math.min(contentHeight, drawer.maxLength - drawer.above - 2 * drawer.pad))
     clip: true
     interactive: drawer.showingHistory
     boundsBehavior: Flickable.StopAtBounds
