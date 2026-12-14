@@ -12,7 +12,7 @@ Drawer {
 
   name: "osd"
   edge: "right"
-  open: Osd.shown && Drawers.current !== "notifications"
+  open: Osd.shown && Drawers.current !== "control"
   grab: false
   depth: 42
   length: 236

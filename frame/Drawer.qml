@@ -74,6 +74,7 @@ PanelWindow {
     width: across ? win.depth : win.length
     height: across ? win.length : win.depth
     color: Theme.frame
+    clip: true
     topLeftRadius: win.vertical ? Theme.radius : 0
     bottomLeftRadius: Theme.radius
     bottomRightRadius: across ? 0 : Theme.radius

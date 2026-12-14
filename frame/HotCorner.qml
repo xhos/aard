@@ -7,7 +7,7 @@ import qs.services
 // only covers frame and gap, never window content
 PanelWindow {
   id: win
-  property string target: "notifications"
+  property string target: "control"
 
   anchors.top: true
   anchors.right: true

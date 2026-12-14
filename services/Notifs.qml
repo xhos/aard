@@ -70,7 +70,7 @@ Singleton {
       n.closed.connect(() => root.popups = root.popups.filter(p => p !== n));
       if (!root.dnd || n.urgency === NotificationUrgency.Critical)
         root.popups = [n].concat(root.popups.filter(p => p !== n)).slice(0, 3);
-      if (Drawers.current !== "notifications") root.unread++;
+      if (Drawers.current !== "control") root.unread++;
     }
   }
 }

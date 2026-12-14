@@ -28,6 +28,11 @@ Singleton {
     hover = true;
   }
 
+  // touching a hover-opened drawer keeps it, and gives it the keyboard
+  function pin(): void {
+    hover = false;
+  }
+
   function close(): void {
     current = "";
     hover = false;
@@ -38,6 +43,13 @@ Singleton {
     name: "clipboard"
     description: "clipboard history"
     onPressed: root.toggle("clipboard")
+  }
+
+  GlobalShortcut {
+    appid: "aard"
+    name: "control"
+    description: "control center"
+    onPressed: root.toggle("control")
   }
 
   IpcHandler {

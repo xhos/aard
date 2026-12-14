@@ -3,25 +3,28 @@ import Quickshell
 import Quickshell.Widgets
 import Quickshell.Services.Notifications
 import qs
+import qs.control
 import qs.frame
 import qs.services
 
-// live popups, or the whole history while the drawer is toggled open
+// the top right corner: live notification popups, or, toggled open, the controls
+// over the whole notification history
 Drawer {
   id: drawer
 
-  readonly property bool history: Drawers.current === "notifications"
+  readonly property bool history: Drawers.current === "control"
   readonly property int pad: 8
-  readonly property int maxList: 640
 
   // what's on screen; held while sliding out so the body doesn't collapse as it leaves
   property bool showingHistory: false
   property var model: []
   readonly property int header: showingHistory ? 44 : 0
+  readonly property int above: showingHistory ? controls.height + header : 0
 
   function sync(): void {
     showingHistory = history;
     model = history ? Notifs.history : Notifs.popups;
+    if (!history) controls.expanded = "";
   }
 
   function ago(n): string {
@@ -29,13 +32,13 @@ Drawer {
     return s < 60 ? "now" : s < 3600 ? `${Math.floor(s / 60)}m` : s < 86400 ? `${Math.floor(s / 3600)}h` : `${Math.floor(s / 86400)}d`;
   }
 
-  name: "notifications"
+  name: "control"
   edge: "corner"
   open: history || Notifs.popups.length > 0
   grab: history && !Drawers.hover
   depth: 380
-  length: header + Math.min(list.contentHeight, maxList) + 2 * pad
-  maxLength: 44 + maxList + 2 * pad
+  length: above + list.height + 2 * pad
+  maxLength: Math.round((screen?.height ?? 1080) * 0.85)
   Behavior on length { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
 
   onHistoryChanged: {
@@ -68,10 +71,26 @@ Drawer {
     onTriggered: Drawers.close()
   }
 
+  Controls {
+    id: controls
+    visible: drawer.showingHistory
+    x: drawer.pad
+    y: drawer.pad
+    width: parent.width - 2 * drawer.pad
+  }
+
   Item {
     visible: drawer.showingHistory
+    y: drawer.pad + controls.height
     width: parent.width
     height: drawer.header
+
+    Rectangle {
+      x: drawer.pad + 12
+      width: parent.width - 2 * x
+      height: 1
+      color: Theme.line
+    }
 
     Text {
       x: drawer.pad + 12
@@ -108,9 +127,9 @@ Drawer {
   ListView {
     id: list
     x: drawer.pad
-    y: drawer.header + drawer.pad
+    y: drawer.above + drawer.pad
     width: parent.width - 2 * drawer.pad
-    height: Math.min(contentHeight, drawer.maxList)
+    height: Math.min(contentHeight, drawer.maxLength - drawer.above - 2 * drawer.pad)
     clip: true
     interactive: drawer.showingHistory
     boundsBehavior: Flickable.StopAtBounds
