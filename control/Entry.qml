@@ -61,8 +61,10 @@ Item {
 
     Text {
       visible: entry.detail !== ""
+      width: Math.min(implicitWidth, entry.width * 0.5)
       anchors.verticalCenter: parent.verticalCenter
       text: entry.detail
+      elide: Text.ElideRight
       color: Theme.muted
       font.family: Theme.ui
       font.pixelSize: 11

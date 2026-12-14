@@ -14,6 +14,7 @@ Item {
   property string title: ""
   property string detail: ""
   property alias middle: mid.data
+  property int maxFold: 420   // past this the fold-out scrolls
   default property alias content: list.data
   signal glyphClicked
   signal expand
@@ -21,7 +22,7 @@ Item {
   readonly property int head: 48
 
   width: parent?.width ?? 0
-  height: head + (expanded ? list.implicitHeight : 0)
+  height: head + (expanded ? fold.height : 0)
 
   Rectangle {
     anchors.fill: parent
@@ -119,12 +120,22 @@ Item {
     Behavior on color { ColorAnimation { duration: 120 } }
   }
 
-  Column {
-    id: list
+  Flickable {
+    id: fold
     x: 6
     y: tile.head
     width: parent.width - 12
+    height: Math.min(list.implicitHeight, tile.maxFold)
     visible: tile.expanded
-    bottomPadding: 6
+    clip: true
+    contentHeight: list.implicitHeight
+    interactive: contentHeight > height
+    boundsBehavior: Flickable.StopAtBounds
+
+    Column {
+      id: list
+      width: fold.width
+      bottomPadding: 6
+    }
   }
 }
