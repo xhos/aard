@@ -3,20 +3,19 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// wi-fi through iwd's d-bus api, read only while the control center is open
 Singleton {
   id: root
 
   readonly property bool watch: Drawers.current === "control"
 
   property bool present: false
-  property string device: ""     // device object, which is also its station
+  property string device: ""
   property string iface: ""
   property bool powered: false
-  property string state: ""      // connected, connecting, disconnected, roaming
+  property string state: ""
   property string ssid: ""
-  property var networks: []      // { path, name, type, known, connected, level 1-4 }
-  property string pending: ""    // being joined
+  property var networks: []
+  property string pending: ""
   property string askPassword: ""
   property string error: ""
 
@@ -68,7 +67,6 @@ Singleton {
     pending = net.name;
     join.net = net;
     join.password = !!password;
-    // a known or open network connects over d-bus; a new key needs an agent, which iwctl is
     join.command = password
       ? ["iwctl", "--passphrase", password, "station", iface, "connect", net.name]
       : bus(["call", "net.connman.iwd", net.path, "net.connman.iwd.Network", "Connect"]);

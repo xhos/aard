@@ -7,18 +7,14 @@ import qs.control
 import qs.frame
 import qs.services
 
-// the top right corner: live notification popups, or, toggled open, the controls
-// over the whole notification history
 Drawer {
   id: drawer
 
   readonly property bool history: Drawers.current === "control"
   readonly property int pad: 8
 
-  // what's on screen; held while sliding out so the body doesn't collapse as it leaves
   property bool showingHistory: false
   property var model: []
-  // a page of the controls takes the whole drawer
   readonly property bool paged: showingHistory && controls.page !== ""
   readonly property int header: showingHistory && !paged ? 44 : 0
   readonly property int above: showingHistory ? controls.height + header : 0

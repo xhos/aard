@@ -6,16 +6,14 @@ import qs
 import qs.components
 import qs.services
 
-// a body of frame that slides out of an edge, joined to it by fillets;
-// always mapped so opening is just the slide
 PanelWindow {
   id: win
 
   required property string name
-  property string edge: "top"   // top | right | corner (top right)
-  property real offset: -1      // from the start of the edge; -1 centres it
-  property real length: 600     // along the edge
-  property real depth: 300      // out of the edge
+  property string edge: "top"
+  property real offset: -1
+  property real length: 600
+  property real depth: 300
   property real maxLength: length
   property real maxDepth: depth
   default property alias content: body.data
@@ -50,7 +48,6 @@ PanelWindow {
     onCleared: if (win.grab) Drawers.close()
   }
 
-  // joins the body to the edge before it (left or above)
   Fillet {
     corner: win.vertical ? "br" : "tr"
     size: win.fillet
@@ -58,7 +55,6 @@ PanelWindow {
     y: win.vertical ? body.y - size : 0
   }
 
-  // and to the edge after it (right or below)
   Fillet {
     corner: win.vertical || win.corner ? "tr" : "tl"
     size: win.fillet

@@ -3,8 +3,6 @@ import Quickshell
 import Quickshell.Wayland
 import qs.services
 
-// the screen's top right corner: dwell there to open `target` by hover.
-// only covers frame and gap, never window content
 PanelWindow {
   id: win
   property string target: "control"

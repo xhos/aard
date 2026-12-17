@@ -5,7 +5,6 @@ import qs
 import qs.components
 import qs.services
 
-// rounds the inside of the frame, concentric with window corners
 Scope {
   id: root
   property var screen

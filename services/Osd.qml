@@ -2,12 +2,10 @@ pragma Singleton
 import QtQuick
 import Quickshell
 
-// fed by notifications carrying x-canonical-private-synchronous, so the
-// volume/brightness scripts need nothing aard-specific
 Singleton {
   id: root
 
-  property string kind: "volume"   // volume | brightness | mic
+  property string kind: "volume"
   property real value: 0
   property bool muted: false
   property bool shown: false

@@ -4,8 +4,6 @@ import Quickshell.Services.Pipewire
 import qs
 import qs.services
 
-// the mixer: devices (the radio picks the default), the apps on each side and
-// where they go, and the cards' profiles
 Page {
   id: page
 
@@ -17,7 +15,6 @@ Page {
   readonly property var playing: streams(PwNodeType.AudioOutStream)
   readonly property var recording: streams(PwNodeType.AudioInStream)
 
-  // the stream or card whose chooser is open
   property var chosen: null
 
   function label(n): string {
@@ -29,7 +26,6 @@ Page {
       .sort((a, b) => label(a).localeCompare(label(b)));
   }
 
-  // the level meters below are pipewire streams of quickshell's own
   function streams(type): var {
     return nodes.filter(n => n.type === type && !/quickshell/i.test(n.name));
   }
@@ -44,7 +40,6 @@ Page {
     chosen = chosen === key ? null : key;
   }
 
-  // a stream with no target follows the default
   function route(stream, device): void {
     chosen = null;
     Quickshell.execDetached(device
@@ -118,7 +113,6 @@ Page {
     PwNodePeakMonitor {
       id: meter
       node: stream.modelData
-      // only playback: quickshell's meter trips over mono capture streams
       enabled: page.visible && !stream.muted && !stream.input
     }
 

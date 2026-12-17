@@ -1,8 +1,6 @@
 import QtQuick
 import qs
 
-// a page row on the grid: icon, title (and a subtitle or a slider line), and a
-// trailing column for text and a radio or chevron; children go under it
 Item {
   id: row
 
@@ -11,16 +9,16 @@ Item {
   property string trailing: ""
   property int glyph: 0
   property string icon: ""
-  property bool glyphAlert: false   // icon shown as muted
-  property bool leadToggles: false  // the icon is its own button
-  property string mark: ""          // radio, chevron, open
+  property bool glyphAlert: false
+  property bool leadToggles: false
+  property string mark: ""
   property bool selected: false
   property bool active: false
   property bool busy: false
   property bool clickable: true
   property real volume: -1
   property bool muted: false
-  property real level: -1           // live sound, 0-1
+  property real level: -1
   default property alias extra: below.data
   signal clicked(var mouse)
   signal leadClicked
@@ -52,7 +50,6 @@ Item {
     onClicked: m => row.clicked(m)
   }
 
-  // icon column
   Item {
     visible: row.glyph > 0 || row.icon !== ""
     x: Ui.lead - width / 2
@@ -99,7 +96,6 @@ Item {
     }
   }
 
-  // title line
   Item {
     x: Ui.body
     y: row.twoLines ? 8 : 0
@@ -166,7 +162,6 @@ Item {
       font.weight: row.active ? Font.Medium : Font.Normal
     }
 
-    // grows with whatever is playing
     Rectangle {
       visible: row.level >= 0
       x: name.width + 7 + (6 - width) / 2
@@ -191,7 +186,6 @@ Item {
     font.pixelSize: Ui.small
   }
 
-  // slider line
   Item {
     visible: row.slider
     x: Ui.body

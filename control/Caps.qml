@@ -1,7 +1,6 @@
 import QtQuick
 import qs
 
-// a section label
 Text {
   width: parent?.width ?? 0
   height: 30

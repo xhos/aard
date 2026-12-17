@@ -1,7 +1,6 @@
 import QtQuick
 import qs
 
-// a round toggle: white when on
 Rectangle {
   id: circle
 

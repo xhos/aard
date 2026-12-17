@@ -3,7 +3,6 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// cliphist history; image thumbnails are decoded once into the runtime dir
 Singleton {
   id: root
 
@@ -18,7 +17,6 @@ Singleton {
     Quickshell.execDetached(["sh", "-c", 'cliphist decode "$1" | wl-copy --type "$2"', "sh", entry.id, entry.mime]);
   }
 
-  // terminals take ctrl+shift+v
   readonly property string pasteLua: `
     local c = (hl.get_active_window() or {}).class or ""
     local term = false
@@ -27,7 +25,6 @@ Singleton {
     end
     hl.dispatch(hl.dsp.send_shortcut({ mods = term and "CTRL SHIFT" or "CTRL", key = "V" }))`
 
-  // the sleep lets focus return from the drawer and wl-copy take the selection
   function paste(entry): void {
     Quickshell.execDetached(["sh", "-c", 'cliphist decode "$1" | wl-copy --type "$2"; sleep 0.05; hyprctl eval "$3"', "sh", entry.id, entry.mime, pasteLua]);
   }
@@ -50,7 +47,6 @@ Singleton {
 
   Component.onCompleted: refresh()
 
-  // refresh in the background so the list is current before it's opened
   Process {
     running: true
     command: ["wl-paste", "--watch", "echo"]

@@ -3,8 +3,6 @@ import QtQuick.Shapes
 import qs
 import qs.services
 
-// a square of frame with a superellipse quarter cut from it, matching hyprland's
-// rounding_power; `corner` is the solid one
 Shape {
   id: root
   property string corner: "tl"

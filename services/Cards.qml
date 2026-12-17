@@ -3,12 +3,10 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// sound cards and their profiles; pipewire's qml api has no devices, so pw-dump,
-// read only when asked
 Singleton {
   id: root
 
-  property var cards: []   // { id, name, current, profiles: [{ index, description }] }
+  property var cards: []
 
   function refresh(): void {
     if (!dump.running) dump.running = true;
@@ -51,7 +49,6 @@ Singleton {
     onExited: settle.restart()
   }
 
-  // the new profile's nodes take a moment to show up
   Timer {
     id: settle
     interval: 400

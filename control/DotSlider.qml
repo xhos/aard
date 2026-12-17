@@ -1,7 +1,6 @@
 import QtQuick
 import qs
 
-// DotMeter you can drag, click or scroll
 Item {
   id: slider
 

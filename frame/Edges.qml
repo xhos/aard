@@ -3,7 +3,6 @@ import Quickshell
 import Quickshell.Wayland
 import qs
 
-// the three sides of the frame the bar doesn't cover
 Scope {
   id: root
   property var screen

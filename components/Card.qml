@@ -25,4 +25,9 @@ Rectangle {
     }
     spacing: 10
   }
+
+  SnowCap {
+    width: card.width
+    radius: card.radius
+  }
 }

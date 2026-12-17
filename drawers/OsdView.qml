@@ -3,7 +3,6 @@ import qs
 import qs.frame
 import qs.services
 
-// volume / brightness / mic level, out of the middle of the right edge
 Drawer {
   id: drawer
 

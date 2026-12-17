@@ -12,7 +12,6 @@ Singleton {
   property int borderSize: 1
   property real roundingPower: 2
 
-  // concentric with window corners
   readonly property int frameRadius: gapsOut + rounding + borderSize
 
   function refresh() {

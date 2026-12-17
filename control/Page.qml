@@ -1,7 +1,6 @@
 import QtQuick
 import qs
 
-// a detail page: back and title, an optional switch, and a body that scrolls past maxBody
 Column {
   id: page
 

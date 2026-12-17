@@ -23,6 +23,8 @@ ShellRoot {
   HotCorner { screen: root.main }
   OsdView { screen: root.main }
 
+  Snowfall { screen: root.main }
+
   Widgets {
     screen: root.main
     side: "left"

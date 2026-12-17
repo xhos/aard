@@ -6,7 +6,6 @@ import Quickshell.Io
 Singleton {
   id: root
 
-  // "", "recording" or "transcribing"
   property string whisper: ""
   property bool screenRecording: false
 

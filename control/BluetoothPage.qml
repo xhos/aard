@@ -2,7 +2,6 @@ import QtQuick
 import Quickshell.Bluetooth
 import qs
 
-// paired devices, and nearby ones while the page is open
 Page {
   id: page
 
@@ -67,7 +66,6 @@ Page {
       }
     }
 
-    // a new pairing is trusted and joined straight away
     Connections {
       target: row.d
       function onPairedChanged() {

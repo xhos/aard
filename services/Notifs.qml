@@ -12,7 +12,6 @@ Singleton {
   property var times: ({})
   readonly property var history: server.trackedNotifications.values.slice().reverse()
 
-  // quickshell hands expireTimeout over in ms
   function timeout(n): int {
     if (n.urgency === NotificationUrgency.Critical) return 0;
     return n.expireTimeout > 0 ? Math.min(n.expireTimeout, 30000) : 4000;

@@ -2,8 +2,6 @@ import QtQuick
 import qs
 import qs.services
 
-// a main-view row: the circle switches it, the rest opens its page; with a
-// volume it gets a slider line under the title line
 Item {
   id: row
 
@@ -44,7 +42,6 @@ Item {
     onClicked: row.toggled()
   }
 
-  // title line
   Item {
     x: Ui.body
     y: row.slider ? 9 : 0
@@ -90,7 +87,6 @@ Item {
     }
   }
 
-  // slider line
   Item {
     visible: row.slider
     x: Ui.body

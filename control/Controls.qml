@@ -4,7 +4,6 @@ import Quickshell.Services.Pipewire
 import qs
 import qs.services
 
-// the main view, or one of its pages in its place
 Item {
   id: controls
 
