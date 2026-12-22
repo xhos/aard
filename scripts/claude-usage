@@ -1,0 +1,3 @@
+#!/bin/sh
+limits=$(jq -ce .rate_limits) || exit 0
+printf '%s' "$limits" > ~/.cache/aard-claude.json

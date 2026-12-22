@@ -7,23 +7,13 @@ import qs.services
 Card {
   id: card
   visible: Sys.iface !== ""
-  spacing: 14
-
-  RowLayout {
-    Label {
-      Layout.fillWidth: true
-      text: Sys.iface
-    }
-    Label {
-      text: `↓ ${Sys.fmtRate(Sys.rx)}  ↑ ${Sys.fmtRate(Sys.tx)}`
-      font.pixelSize: 12
-    }
-  }
+  title: Sys.iface
+  detail: `↓ ${Sys.fmtRate(Sys.rx)}  ↑ ${Sys.fmtRate(Sys.tx)}`
 
   Canvas {
     id: graph
-    readonly property real cell: 7
-    readonly property int rows: 7
+    readonly property real cell: 8
+    readonly property int rows: 6
 
     Layout.fillWidth: true
     implicitHeight: rows * cell
@@ -44,13 +34,13 @@ Card {
         for (let row = 0; row < rows; row++) {
           const fromBottom = rows - row;
           const x = c * cell + cell / 2, y = row * cell + cell / 2;
-          let size = 1.2, color = "rgba(255,255,255,0.18)";
+          let size = 1.2, color = Theme.dotOff;
           if (fromBottom <= r) {
             size = 2.4;
-            color = "#ffffff";
+            color = Theme.fg;
           } else if (fromBottom === t) {
             size = 2;
-            color = "rgba(255,255,255,0.55)";
+            color = Theme.muted;
           }
           ctx.fillStyle = color;
           ctx.beginPath();

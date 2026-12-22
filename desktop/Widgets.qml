@@ -8,7 +8,6 @@ import qs.services
 PanelWindow {
   id: win
   property string side: "left"
-  property int cardWidth: 280
   default property alias cards: column.data
 
   anchors {
@@ -23,7 +22,7 @@ PanelWindow {
   }
   exclusionMode: ExclusionMode.Normal
   exclusiveZone: 0
-  implicitWidth: cardWidth
+  implicitWidth: Theme.cardWidth
   implicitHeight: column.y + column.implicitHeight
   color: "transparent"
   WlrLayershell.namespace: "aard-widgets"
@@ -31,8 +30,8 @@ PanelWindow {
 
   ColumnLayout {
     id: column
-    y: Season.winter ? 10 : 0
-    width: win.cardWidth
-    spacing: Theme.gap
+    y: Sky.winter ? 14 : 0
+    width: Theme.cardWidth
+    spacing: Sky.winter ? 20 : Theme.gap
   }
 }

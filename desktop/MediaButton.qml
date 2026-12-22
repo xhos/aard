@@ -5,22 +5,25 @@ Rectangle {
   id: button
   property string glyph
   property bool filled: false
+  property bool shown: true
   signal clicked
 
-  implicitWidth: 30
-  implicitHeight: 30
-  radius: 15
-  opacity: enabled ? 1 : 0.35
-  color: filled ? Theme.fg : mouse.containsMouse ? Qt.rgba(1, 1, 1, 0.1) : "transparent"
+  implicitWidth: 34
+  implicitHeight: 34
+  radius: 17
+  opacity: !shown ? 0 : enabled ? 1 : 0.35
+  color: Qt.alpha(Theme.fg, (filled ? 0.16 : 0) + (mouse.containsMouse ? 0.1 : 0))
   scale: mouse.pressed ? 0.9 : 1
   Behavior on scale { NumberAnimation { duration: 120 } }
+  Behavior on opacity { NumberAnimation { duration: 200 } }
   Behavior on color { ColorAnimation { duration: 160 } }
 
   Text {
     anchors.centerIn: parent
     text: button.glyph
-    color: button.filled ? "#000000" : Theme.text
-    font.pixelSize: 13
+    color: Theme.fg
+    font.family: Theme.icons
+    font.pixelSize: 20
   }
 
   MouseArea {

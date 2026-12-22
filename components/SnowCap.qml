@@ -1,70 +1,83 @@
 import QtQuick
-import QtQuick.Shapes
 import qs
 import qs.services
 
-Shape {
-  id: root
-  visible: Season.winter
-  property real radius: Theme.radius
-  property real depth: 7
-  property int seed: Math.floor(Math.random() * 10000)
+ShaderEffect {
+  id: cap
 
-  readonly property var outline: {
-    const w = width, r = radius, pts = [];
-    const from = Math.PI * 1.18;
-    const arc = (cx, a0, a1, n) => {
-      for (let i = 0; i <= n; i++) {
-        const a = a0 + (a1 - a0) * i / n;
-        pts.push({ x: cx + r * Math.cos(a), y: r + r * Math.sin(a), nx: Math.cos(a), ny: Math.sin(a) });
-      }
-    };
-    arc(r, from, Math.PI * 1.5, 14);
-    const n = Math.max(8, Math.round((w - 2 * r) / 4));
-    for (let i = 1; i < n; i++)
-      pts.push({ x: r + (w - 2 * r) * i / n, y: 0, nx: 0, ny: -1 });
-    arc(w - r, Math.PI * 1.5, Math.PI * 3 - from, 14);
-    return pts;
+  readonly property real lift: 14
+  readonly property real radius: Theme.radius
+  readonly property real seed: Math.random() * 1000
+  readonly property real time: Sky.shimmer
+  readonly property color light: Sky.light
+  readonly property color shade: Sky.shade
+  readonly property size size: Qt.size(width, height)
+  property real depth: 0.4 + Math.random() * 0.2
+  property real hole: 0
+  property real holeX: 0
+
+  y: -lift
+  width: parent.width
+  height: lift + radius + 20
+  visible: Sky.winter
+  fragmentShader: Qt.resolvedUrl("../shaders/pile.frag.qsb")
+
+  function shed(): void {
+    powder.burst(12, width - 12, depth);
+    fall.restart();
   }
 
-  readonly property var drift: {
-    const pts = outline;
-    if (pts.length < 2 || width <= 0) return [];
-
-    let s = seed * 9301 + 49297;
-    const rand = () => (s = (s * 9301 + 49297) % 233280) / 233280;
-
-    const p1 = rand() * 6.28, p2 = rand() * 6.28, p3 = rand() * 6.28;
-    const lumps = [];
-    for (let i = 0, k = 2 + Math.floor(rand() * 3); i < k; i++)
-      lumps.push({ at: 0.15 + rand() * 0.7, w: 0.025 + rand() * 0.03, d: 3 + rand() * 4 });
-
-    const last = pts.length - 1, top = [], under = [];
-    pts.forEach((p, i) => {
-      const u = i / last;
-      const taper = Math.pow(Math.sin(Math.PI * u), 0.55);
-      const heap = depth * (0.78 + 0.14 * Math.sin(u * 17 + p1) + 0.09 * Math.sin(u * 41 + p2)
-        + 0.05 * Math.sin(u * 83 + p3));
-      let hang = 1.4;
-      for (const l of lumps) hang += l.d * Math.exp(-Math.pow((u - l.at) / l.w, 2));
-      const up = heap * taper, down = hang * taper;
-      top.push(Qt.point(p.x + p.nx * up, p.y + p.ny * up));
-      under.push(Qt.point(p.x - p.nx * down, p.y - p.ny * down));
-    });
-    return top.concat(under.reverse(), [top[0]]);
+  function slip(): void {
+    holeX = width * (0.2 + 0.6 * Math.random());
+    powder.burst(holeX - 34, holeX + 34, 0.5);
+    slide.restart();
   }
 
-  preferredRendererType: Shape.CurveRenderer
+  NumberAnimation { id: fall; target: cap; property: "depth"; to: 0; duration: 380; easing.type: Easing.OutQuad }
+  NumberAnimation { id: slide; target: cap; property: "hole"; to: 1; duration: 450; easing.type: Easing.InQuad }
 
-  ShapePath {
-    strokeWidth: -1
-    fillGradient: LinearGradient {
-      x1: 0; y1: -root.depth
-      x2: 0; y2: root.depth
-      GradientStop { position: 0; color: "#ffffff" }
-      GradientStop { position: 0.55; color: "#f1f5fa" }
-      GradientStop { position: 1; color: "#c9d6e4" }
+  Timer {
+    interval: 5000
+    repeat: true
+    running: Sky.winter
+    onTriggered: {
+      const pace = cap.depth < 0.3 ? 0.025 : 0.003;
+      cap.depth = Math.min(1, Math.max(0, cap.depth + pace));
+      cap.hole = Math.max(0, cap.hole - 0.01);
+      if (Sky.open && cap.depth === 1 && cap.hole === 0 && Math.random() < 0.007) cap.slip();
     }
-    PathPolyline { path: root.drift }
+  }
+
+  ShaderEffect {
+    id: powder
+    readonly property real lift: cap.lift
+    readonly property color light: Sky.light
+    readonly property size size: Qt.size(width, height)
+    property real time: 0
+    property real from: 0
+    property real to: 0
+    property real mass: 0
+    property real seed: 0
+
+    width: parent.width
+    height: Math.min(240, cap.parent.height + lift)
+    visible: flight.running
+    fragmentShader: Qt.resolvedUrl("../shaders/burst.frag.qsb")
+
+    function burst(left, right, weight): void {
+      from = left;
+      to = right;
+      mass = weight;
+      seed = Math.random() * 1000;
+      flight.restart();
+    }
+
+    NumberAnimation on time {
+      id: flight
+      running: false
+      from: 0
+      to: 2
+      duration: 2000
+    }
   }
 }

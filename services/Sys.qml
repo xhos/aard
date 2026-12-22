@@ -17,7 +17,6 @@ Singleton {
   property real disk: 0
   property real uptime: 0
 
-  property bool hasGpu: false
   property real gpu: 0
   property real vram: 0
   property int gpuTemp: 0
@@ -201,7 +200,6 @@ Singleton {
       onRead: line => {
         const [util, used, total, temp] = line.split(",").map(s => Number(s.trim()));
         if (isNaN(util)) return;
-        root.hasGpu = true;
         root.gpu = util / 100;
         root.vram = used / total;
         root.gpuTemp = temp;

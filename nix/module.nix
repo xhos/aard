@@ -17,7 +17,7 @@ in {
   };
 
   config = lib.mkIf cfg.enable {
-    home.packages = [pkgs.quickshell];
+    home.packages = [pkgs.quickshell self.packages.${pkgs.stdenv.hostPlatform.system}.calendar];
 
     xdg.configFile."quickshell/aard".source =
       if cfg.source != null

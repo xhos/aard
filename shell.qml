@@ -5,6 +5,7 @@ import qs.bar
 import qs.desktop
 import qs.drawers
 import qs.frame
+import qs.lock
 
 ShellRoot {
   id: root
@@ -22,14 +23,16 @@ ShellRoot {
   ControlCenter { screen: root.main }
   HotCorner { screen: root.main }
   OsdView { screen: root.main }
+  Lock {}
 
-  Snowfall { screen: root.main }
+  Atmosphere { screen: root.main }
+  Rime { screen: root.main }
 
   Widgets {
     screen: root.main
     side: "left"
-    cardWidth: 260
     ClockCard {}
+    WeatherCard {}
     CalendarCard {}
     MediaCard {}
   }
@@ -37,9 +40,9 @@ ShellRoot {
   Widgets {
     screen: root.main
     side: "right"
-    cardWidth: 340
-    TailnetCard {}
+    ClaudeCard {}
     SystemCard {}
     NetCard {}
+    GithubCard {}
   }
 }

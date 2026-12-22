@@ -3,12 +3,13 @@ import qs
 
 Text {
   property bool dim: false
+  property bool small: false
   property bool caps: false
 
   color: dim ? Theme.muted : Theme.text
   font.family: Theme.mono
-  font.pixelSize: caps ? 11 : 13
+  font.pixelSize: small || caps ? Theme.small : Theme.body
   font.capitalization: caps ? Font.AllUppercase : Font.MixedCase
-  font.letterSpacing: caps ? 1.2 : 0
+  topPadding: font.pixelSize * 0.2
   elide: Text.ElideRight
 }

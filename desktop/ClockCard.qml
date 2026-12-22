@@ -1,47 +1,29 @@
 import QtQuick
-import QtQuick.Layouts
 import qs
 import qs.components
 import qs.services
 
 Card {
-  padding: 20
-  spacing: 4
+  spacing: 6
 
   Row {
-    Layout.alignment: Qt.AlignHCenter
-    Text {
-      text: Qt.formatDateTime(Time.date, "HH")
-      color: Theme.fg
-      font.family: Theme.dot
-      font.pixelSize: 64
-    }
-    Text {
-      text: ":"
-      color: Theme.fg
-      opacity: Time.tick ? 1 : 0.25
-      font.family: Theme.dot
-      font.pixelSize: 64
-      Behavior on opacity { NumberAnimation { duration: 300 } }
-    }
-    Text {
-      text: Qt.formatDateTime(Time.date, "mm")
-      color: Theme.fg
-      font.family: Theme.dot
-      font.pixelSize: 64
+    Repeater {
+      model: ["HH", ":", "mm"]
+      Text {
+        required property string modelData
+        text: Qt.formatDateTime(Time.date, modelData)
+        color: Theme.fg
+        opacity: modelData === ":" && !Time.tick ? 0.25 : 1
+        font.family: Theme.dot
+        font.pixelSize: Theme.display
+        Behavior on opacity { NumberAnimation { duration: 300 } }
+      }
     }
   }
 
   Label {
-    Layout.alignment: Qt.AlignHCenter
-    text: Qt.formatDateTime(Time.date, "dddd")
+    text: Qt.formatDateTime(Time.date, "dddd d MMMM")
+    caps: true
     dim: true
-    font.pixelSize: 12
-  }
-
-  Label {
-    Layout.alignment: Qt.AlignHCenter
-    text: Qt.formatDateTime(Time.date, "d MMMM")
-    font.pixelSize: 12
   }
 }

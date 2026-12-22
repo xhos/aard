@@ -3,6 +3,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Quickshell.Hyprland
+import qs
 
 Singleton {
   id: root
@@ -18,12 +19,26 @@ Singleton {
     proc.running = true;
   }
 
-  Component.onCompleted: refresh()
+  function covered(x, y, width, height): bool {
+    const monitor = Hyprland.monitors.values.find(m => m.name === Theme.mainOutput);
+    const overlap = (from, size, at, length) => Math.max(0, Math.min(from + size, at + length) - Math.max(from, at));
+    const hidden = Hyprland.toplevels.values
+      .filter(t => t.monitor === monitor && t.workspace?.active && t.lastIpcObject.at)
+      .reduce((sum, { lastIpcObject: { at, size } }) =>
+        sum + overlap(x + monitor.x, width, at[0], size[0]) * overlap(y + monitor.y, height, at[1], size[1]), 0);
+    return hidden > width * height * 0.9;
+  }
+
+  Component.onCompleted: {
+    refresh();
+    Hyprland.refreshToplevels();
+  }
 
   Connections {
     target: Hyprland
     function onRawEvent(event) {
       if (event.name === "configreloaded") root.refresh();
+      if (/^(openwindow|closewindow|movewindow|workspace|fullscreen|changefloatingmode)$/.test(event.name)) Hyprland.refreshToplevels();
     }
   }
 
