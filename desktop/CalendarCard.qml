@@ -14,7 +14,8 @@ Card {
   readonly property int minute: Time.date.getTime() / 60000
   readonly property int lead: (new Date(year, month, 1).getDay() + 6) % 7
   readonly property int days: new Date(year, month + 1, 0).getDate()
-  readonly property var upcoming: Agenda.events.filter(e => e.end > minute * 60000).slice(0, 4)
+  readonly property real horizon: new Date(year, month, today + 11).getTime()
+  readonly property var upcoming: Agenda.events.filter(e => e.end > minute * 60000 && e.start < horizon).slice(0, 4)
 
   function busy(day) {
     const from = new Date(year, month, day).getTime();

@@ -70,7 +70,7 @@ Singleton {
   PersistentProperties {
     id: taste
     reloadableId: "taste"
-    property bool dancing: true
+    property bool dancing: false
   }
 
   PwObjectTracker { objects: root.music ? [root.music] : [] }

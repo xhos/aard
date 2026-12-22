@@ -29,7 +29,7 @@ def read(url, first, last):
 
 
 first = dt.date.today().replace(day=1)
-last = first + dt.timedelta(days=93)
+last = first + dt.timedelta(days=42)
 with open(sys.argv[1]) as addresses:
     urls = addresses.read().split()
 events = [event for url in urls for event in read(url, first, last)]
