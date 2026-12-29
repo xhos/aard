@@ -3,7 +3,7 @@ import QtQuick
 import Quickshell
 
 Singleton {
-  readonly property string mainOutput: "HDMI-A-2"
+  readonly property string mainOutput: Quickshell.screens.find(s => s.model === "MAG 274UPF E2")?.name ?? ""
 
   readonly property color ink: "#212121"
   readonly property color text: "#eeffff"

@@ -194,15 +194,15 @@ Singleton {
 
   Process {
     running: true
-    command: ["nvidia-smi", "--query-gpu=utilization.gpu,memory.used,memory.total,temperature.gpu",
-      "--format=csv,noheader,nounits", "-l", "2"]
+    command: ["sh", "-c", `cd /sys/bus/pci/devices/0000:04:00.0
+      while cat gpu_busy_percent mem_info_vram_used mem_info_vram_total hwmon/hwmon*/temp1_input | paste -sd,; do sleep 2; done`]
     stdout: SplitParser {
       onRead: line => {
         const [util, used, total, temp] = line.split(",").map(s => Number(s.trim()));
         if (isNaN(util)) return;
         root.gpu = util / 100;
         root.vram = used / total;
-        root.gpuTemp = temp;
+        root.gpuTemp = temp / 1000;
       }
     }
   }
